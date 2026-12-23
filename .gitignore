@@ -31,3 +31,5 @@ repo/
 
 # CI
 tools/
+.vibelab/
+/vibelab_media/
