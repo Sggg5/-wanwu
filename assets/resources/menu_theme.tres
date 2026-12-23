@@ -1,0 +1,132 @@
+[gd_resource type="Theme" format=3 uid="uid://dgt5fjkytx07d"]
+
+[ext_resource type="FontFile" uid="uid://c6kqueaatykds" path="res://assets/fonts/KingHwaOldSong/KingHwa_OldSong.ttf" id="1_kh"]
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_normal"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1, 0.12, 0.16, 0.14)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_hover"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.52, 0.86, 0.70)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_pressed"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.84, 0.92, 0.99, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.45, 0.82, 0.92)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.95, 0.96, 0.98, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="sb_slider_track"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.1, 0.12, 0.16, 0.16)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_slider_fill"]
+content_margin_top = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.16, 0.52, 0.88, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_input"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1, 0.12, 0.16, 0.18)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+anti_aliasing = true
+
+[resource]
+default_font = ExtResource("1_kh")
+default_font_size = 24
+Button/colors/font_color = Color(0.08, 0.09, 0.12, 1)
+Button/colors/font_focus_color = Color(0.04, 0.05, 0.08, 1)
+Button/colors/font_hover_color = Color(0.04, 0.05, 0.08, 1)
+Button/colors/font_pressed_color = Color(0.06, 0.24, 0.46, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.47, 0.52, 0.8)
+Button/styles/focus = SubResource("sb_btn_hover")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+CheckBox/colors/font_color = Color(0.08, 0.09, 0.12, 1)
+CheckBox/colors/font_focus_color = Color(0.04, 0.05, 0.08, 1)
+CheckBox/colors/font_hover_color = Color(0.04, 0.05, 0.08, 1)
+CheckBox/colors/font_pressed_color = Color(0.04, 0.05, 0.08, 1)
+HSlider/styles/grabber_area = SubResource("sb_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("sb_slider_fill")
+HSlider/styles/slider = SubResource("sb_slider_track")
+Label/colors/font_color = Color(0.08, 0.09, 0.12, 1)
+LineEdit/colors/font_color = Color(0.08, 0.09, 0.12, 1)
+LineEdit/styles/normal = SubResource("sb_input")
+Panel/styles/panel = SubResource("sb_panel")
+PanelContainer/styles/panel = SubResource("sb_panel")
+VBoxContainer/constants/separation = 12

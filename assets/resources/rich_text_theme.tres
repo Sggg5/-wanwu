@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://cr3fyffqdk4yo"]
+
+[ext_resource type="FontFile" uid="uid://c6kqueaatykds" path="res://assets/fonts/KingHwaOldSong/KingHwa_OldSong.ttf" id="1_kh"]
+
+[resource]
+default_font = ExtResource("1_kh")
+default_font_size = 24
+/fonts/bold = ExtResource("1_kh")
+/fonts/regular = ExtResource("1_kh")

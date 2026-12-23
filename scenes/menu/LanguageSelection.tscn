@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cv3acpc23tjw0"]
+
+[ext_resource type="Script" uid="uid://bim2pdhskx2p3" path="res://scenes/menu/LanguageSelection.gd" id="1_vdrqe"]
+
+[node name="Language" type="HBoxContainer" unique_id=1982664161]
+theme_override_constants/separation = 12
+script = ExtResource("1_vdrqe")

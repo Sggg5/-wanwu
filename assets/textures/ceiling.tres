@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ymekg2f8n1vn"]
+
+[resource]
+metallic = 0.5
+emission_energy_multiplier = 0.59
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true

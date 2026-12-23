@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dyw0howbtdh86"]
+
+[ext_resource type="Script" uid="uid://ohhsk1h00dpl" path="res://scenes/SplashVR.gd" id="1_4enco"]
+[ext_resource type="Texture2D" uid="uid://cf7dy454eb0db" path="res://assets/logo/moat_logo_large_white.png" id="2_4enco"]
+[ext_resource type="FontFile" uid="uid://c6kqueaatykds" path="res://assets/fonts/KingHwaOldSong/KingHwa_OldSong.ttf" id="3_kh"]
+
+[sub_resource type="Environment" id="Environment_cgbrl"]
+background_mode = 1
+ambient_light_source = 1
+reflected_light_source = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_lshak"]
+size = Vector2(4.3, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e6017"]
+transparency = 1
+shading_mode = 0
+albedo_texture = ExtResource("2_4enco")
+
+[sub_resource type="QuadMesh" id="QuadMesh_track"]
+size = Vector2(2.6, 0.032)
+
+[sub_resource type="StandardMaterial3D" id="Mat_track"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.95, 0.93, 0.89, 0.18)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fill"]
+size = Vector2(2.6, 0.032)
+
+[sub_resource type="StandardMaterial3D" id="Mat_fill"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.82, 0.72, 0.54, 0.96)
+
+[node name="SplashVR" type="Node3D" unique_id=1816183551]
+script = ExtResource("1_4enco")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=55711782]
+environment = SubResource("Environment_cgbrl")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=2064432161]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1863774824]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=861279477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -5)
+mesh = SubResource("QuadMesh_lshak")
+surface_material_override/0 = SubResource("StandardMaterial3D_e6017")
+
+[node name="BarTrack" type="MeshInstance3D" parent="." unique_id=861279478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -5)
+mesh = SubResource("QuadMesh_track")
+surface_material_override/0 = SubResource("Mat_track")
+
+[node name="BarFill" type="MeshInstance3D" parent="." unique_id=861279479]
+transform = Transform3D(0.01, 0, 0, 0, 1, 0, 0, 0, 1, -1.287, 0.45, -4.99)
+mesh = SubResource("QuadMesh_fill")
+surface_material_override/0 = SubResource("Mat_fill")
+
+[node name="StatusLabel" type="Label3D" parent="." unique_id=861279480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -5)
+pixel_size = 0.0025
+shaded = false
+modulate = Color(0.95, 0.93, 0.89, 0.88)
+text = "正在开启展馆…  0%"
+font = ExtResource("3_kh")
+font_size = 44
+outline_size = 0
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1573139618]
+wait_time = 0.4
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

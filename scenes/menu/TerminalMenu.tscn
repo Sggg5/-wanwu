@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://crfgn0ehls7w7"]
+
+[ext_resource type="Script" uid="uid://b1bbc30yehajv" path="res://scenes/menu/TerminalMenu.gd" id="1_3ulr5"]
+[ext_resource type="FontFile" uid="uid://c6kqueaatykds" path="res://assets/fonts/KingHwaOldSong/KingHwa_OldSong.ttf" id="1_8vlbg"]
+[ext_resource type="FontFile" uid="uid://c6kqueaatykds" path="res://assets/fonts/KingHwaOldSong/KingHwa_OldSong.ttf" id="2_vd2bc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mawx1"]
+font = ExtResource("1_8vlbg")
+font_size = 34
+font_color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="TerminalMenu" type="Control" unique_id=1989789426]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3ulr5")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1674550730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="StartPage" type="VBoxContainer" parent="MarginContainer" unique_id=1175081681]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="MarginContainer/StartPage" unique_id=1044116631]
+layout_mode = 2
+text = "欢迎使用自定义展品检索终端
+
+选择“输入展品名称”可直接前往你想看的维基展品；也可以选择“随机前往展品”。
+
+用左手手柄射线直接点击下方按钮即可操作。
+
+"
+label_settings = SubResource("LabelSettings_mawx1")
+autowrap_mode = 3
+
+[node name="EnterExhibit" type="Button" parent="MarginContainer/StartPage" unique_id=175702136]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 34
+text = "输入展品名称"
+alignment = 0
+
+[node name="RandomExhibit" type="Button" parent="MarginContainer/StartPage" unique_id=1671727588]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 34
+text = "随机前往展品"
+alignment = 0
+
+[node name="SearchPage" type="VBoxContainer" parent="MarginContainer" unique_id=191813868]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/SearchPage" unique_id=2025216351]
+layout_mode = 2
+text = "请输入展品名称（支持实时中文拼音选词，也可切换英文）："
+label_settings = SubResource("LabelSettings_mawx1")
+autowrap_mode = 3
+
+[node name="ExhibitTitle" type="LineEdit" parent="MarginContainer/SearchPage" unique_id=367568587]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_vd2bc")
+theme_override_font_sizes/font_size = 32
+placeholder_text = "用下方键盘输入拼音或英文"
+
+[node name="ActionRow" type="HBoxContainer" parent="MarginContainer/SearchPage" unique_id=1502253527]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SearchExhibit" type="Button" parent="MarginContainer/SearchPage/ActionRow" unique_id=2000147548]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 30
+text = "确定检索"
+
+[node name="Reset" type="Button" parent="MarginContainer/SearchPage/ActionRow" unique_id=606543908]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 30
+text = "返回"
+
+[node name="ResultPage" type="VBoxContainer" parent="MarginContainer" unique_id=1018014721]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResultLabel" type="Label" parent="MarginContainer/ResultPage" unique_id=1109016164]
+layout_mode = 2
+text = "已找到展品：“”
+"
+label_settings = SubResource("LabelSettings_mawx1")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="MarginContainer/ResultPage" unique_id=395324628]
+layout_mode = 2
+text = "
+请向你的右侧走去进入该展厅，或返回终端重新检索其他展品。
+
+"
+label_settings = SubResource("LabelSettings_mawx1")
+autowrap_mode = 3
+
+[node name="Reset" type="Button" parent="MarginContainer/ResultPage" unique_id=243634489]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 34
+text = "确定 / 返回"
+
+[node name="ErrorPage" type="VBoxContainer" parent="MarginContainer" unique_id=1966990613]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="MarginContainer/ErrorPage" unique_id=1109891785]
+layout_mode = 2
+text = "未找到你检索的展品，请换个关键词重试。
+
+"
+label_settings = SubResource("LabelSettings_mawx1")
+autowrap_mode = 3
+
+[node name="Reset" type="Button" parent="MarginContainer/ErrorPage" unique_id=1286360708]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_8vlbg")
+theme_override_font_sizes/font_size = 34
+text = "确定 / 返回"
+
+[connection signal="pressed" from="MarginContainer/StartPage/EnterExhibit" to="." method="_go_to_search_page"]
+[connection signal="pressed" from="MarginContainer/StartPage/RandomExhibit" to="." method="_get_random_page"]
+[connection signal="pressed" from="MarginContainer/SearchPage/ActionRow/SearchExhibit" to="." method="_search_exhibit"]
+[connection signal="pressed" from="MarginContainer/SearchPage/ActionRow/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MarginContainer/ResultPage/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MarginContainer/ErrorPage/Reset" to="." method="_on_reset_pressed"]

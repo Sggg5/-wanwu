@@ -1,0 +1,33 @@
+.godot
+.import/
+*.translation
+.mono/
+dist/
+
+# Godot Android build outputs & generated template binaries (keep custom plugin source & MNN assets)
+/android/.build_version
+/android/build/.gradle/
+/android/build/build/
+/android/build/libs/
+/android/build/assetPackInstallTime/
+/android/build/src/main/assets/
+/android/build/src/instrumented/
+/android/build/src/androidTestInstrumented/
+
+# Local / temporary / sensitive files
+*.TMP
+*.tmp
+~*
+local.properties
+*.keystore
+*.jks
+.env
+.env.*
+.pico-env.json
+
+# Flatpak
+.flatpak-builder/
+repo/
+
+# CI
+tools/
