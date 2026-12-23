@@ -26,16 +26,19 @@ app:
   videos: []
 
 version:
-  name: 1.0.0
+  name: 1.0.1
   notes: |
-    首个 PICO Vibe Lab 简体中文版发布：
-    1. 完成大厅、标牌、导览图、控制面板与加载门牌全面汉化，主字体替换为京华老宋体。
-    2. 新增内置 VR 汉语拼音输入法，支持维基百科 → 百度百科自动兜底及克利夫兰艺术博物馆 CC0 馆藏数据源切换。
-    3. 升级高精度手部追踪骨骼驱动与左手手背「菜单」悬浮胶囊，优化圆角毛玻璃菜单渲染边缘。
-    4. 集成端侧 ZipDepth + MNN AI 深度模型与 3D 顶点位移浮雕画作，并在画面设置中新增实时立体深度调节（默认 8 cm）。
-    5. 修复返回大厅坐标偏移与缺失词条报错，统一为中文提示。
+    1. 统一应用启动图标与 Vibe Lab 后台图标（香槟金拱顶博物馆方形图标）。
+    2. 已将可安装 APK 发布至 GitHub Releases，并在仓库 README 中补充下载与安装说明：
+       https://github.com/Sggg5/-wanwu/releases/download/v1.0.0/MuseumOfAllThings_PICO.apk
+    3. 保留完整中文化、内置拼音输入法、高精度裸手追踪与左手腕表菜单、端侧 AI 3D 浮雕画作（支持 0–30 cm 实时调节）。
   contact_email: ""
-  review_notes: ""
+  review_notes: |
+    本项目为 Godot 4.7.1 工程，Vibe Lab 后台提示 Godot 暂不支持云端自动打包且无直接上传 APK 入口。
+    已按平台指引将包含统一图标的最新可安装 APK（263.47 MB）上传至 GitHub Releases：
+    - Release 页面：https://github.com/Sggg5/-wanwu/releases/tag/v1.0.0
+    - APK 直链：https://github.com/Sggg5/-wanwu/releases/download/v1.0.0/MuseumOfAllThings_PICO.apk
+    - 对应 Commit：bd00e0e82f98b5f453622a760848dcad6a76bafa
 
 build:
   repo_url: https://github.com/Sggg5/-wanwu
