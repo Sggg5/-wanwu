@@ -69,6 +69,12 @@ an issue and we can discuss it before you put too much work in.
 - **手部追踪与腕表菜单**：基于 Godot 官方高精度手模骨骼驱动（平滑滤波），左手手背抬腕可见悬浮胶囊菜单按钮。
 - **端侧 AI 3D 浮雕画作**：集成 `ZipDepth + MNN`（`android/build/src/main/java/com/moat/depth/ZipDepthPlugin.java` 与 `android/build/assets/stereo/depth_cpu.mnn`），实时生成画作深度并渲染 3D 顶点位移浮雕网格；支持在 **设置 → 画面设置 → 画作立体深度** 中无级调节（`0–30 cm`，默认 `8 cm`）。
 
+### 安装包下载（APK）
+- 由于 PICO Vibe Lab 暂不支持 Godot 项目云端自动打包，已将可安装 APK 发布至 GitHub Releases：
+  - **最新版本下载**：[`MuseumOfAllThings_PICO.apk`](https://github.com/Sggg5/-wanwu/releases/latest/download/MuseumOfAllThings_PICO.apk)
+  - **所有版本页面**：[`Releases`](https://github.com/Sggg5/-wanwu/releases)
+- 安装方式：下载 APK 后通过 `adb install -r MuseumOfAllThings_PICO.apk` 或 PICO 助手 / 侧载工具安装到头显即可使用。
+
 ### 构建说明
 - 引擎版本：**Godot 4.7.1 (OpenXR)**
 - Android 导出预设：`PICO`（构建前请在 Godot 中安装对应版本的 Android Build Template 以生成被 `.gitignore` 排除的 `android/build/libs/*.aar` 模板库）。
