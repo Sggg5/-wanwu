@@ -20,10 +20,11 @@ func _ready():
     $CacheOptions/CacheSizeLimit.editable = settings.auto_limit_cache
 
 const DATA_SOURCES = [
-  {"id": "auto",  "label": "自动（维基优先 → 百度兜底）"},
-  {"id": "wiki",  "label": "仅维基百科"},
-  {"id": "baidu", "label": "仅百度百科（国内直连）"},
-  {"id": "cma",   "label": "克利夫兰艺术博物馆（CC0 真迹）"},
+  {"id": "auto",     "label": "自动（维基优先 → 百度兜底）"},
+  {"id": "openmeme", "label": "热梗博物馆（离线 438 典藏 · 多源）"},
+  {"id": "wiki",     "label": "仅维基百科"},
+  {"id": "baidu",    "label": "仅百度百科（国内直连）"},
+  {"id": "cma",      "label": "克利夫兰艺术博物馆（CC0 真迹）"},
 ]
 
 func _add_data_source_selector():

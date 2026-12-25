@@ -44,6 +44,17 @@ func _ready() -> void:
       hall.init(_grid, "$Lobby", "$Lobby", c, hall_dir, [true, _rng.randi_range(-1, 1)])
       exits.append(hall)
 
+  # Dedicated lobby signage for OpenMeme Internet Meme Museum (141 offline exhibits)
+  var sign_scene = preload("res://scenes/items/Sign.tscn")
+  if sign_scene:
+    var meme_sign = sign_scene.instantiate()
+    meme_sign.name = "OpenMemeSign"
+    meme_sign.arrow = false
+    meme_sign.starting_text = "热梗博物馆\n438 典藏 · 搜索终端直达"
+    meme_sign.position = Vector3(-1.95, 4.0, -14.2)
+    meme_sign.rotation.y = deg_to_rad(18.0)
+    add_child(meme_sign)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
   pass

@@ -32,8 +32,24 @@ func _ready() -> void:
 
   _title_edit = $MarginContainer/SearchPage/ExhibitTitle
   _search_btn = $MarginContainer/SearchPage/ActionRow/SearchExhibit
+  _add_openmeme_button()
   _build_pinyin_keyboard()
   reset()
+
+func _add_openmeme_button() -> void:
+  var start_page: VBoxContainer = $MarginContainer/StartPage
+  if start_page.has_node("OpenMemeBtn"):
+    return
+  var btn := Button.new()
+  btn.name = "OpenMemeBtn"
+  btn.text = "进入热梗博物馆（438 典藏）"
+  _style_button(btn, Color(1, 0.96, 0.88, 0.94), Color(1, 0.92, 0.76, 1.0), 26)
+  btn.pressed.connect(func():
+    GlobalMenuEvents.emit_reset_custom_door()
+    var first_meme: String = "抽象（万物皆可抽象）"
+    _on_terminal_result_ready(false, first_meme)
+  )
+  start_page.add_child(btn)
 
 func _make_key_style(bg: Color, border: Color) -> StyleBoxFlat:
   var sb := StyleBoxFlat.new()

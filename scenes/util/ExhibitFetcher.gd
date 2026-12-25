@@ -20,6 +20,15 @@ const WIKIDATA_COMMONS_GALLERY = "P935"
 
 const BAIDU_BAIKE_ENDPOINT = "https://baike.baidu.com/api/openapi/BaikeLemmaCardApi?scope=103&format=json&appid=379020&bk_length=1200&bk_key="
 const CMA_SEARCH_ENDPOINT = "https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&limit=12&q="
+const OPENMEME_DATA_PATH = "res://assets/data/openmeme/memes.json"
+const OPENMEME_IMAGE_BASE = "https://quwo343-sketch.github.io/OpenMeme/"
+const OPENMEME_CAT_ZH = {
+  "abstract": "抽象文化",
+  "video": "名场面视频",
+  "slang": "网络热词",
+  "image": "经典表情包",
+  "homophone": "谐音梗",
+}
 const CURATED_ZH_TOPICS = [
   "北京故宫", "敦煌莫高窟", "清明上河图", "千里江山图", "兵马俑",
   "三星堆遗址", "万里长城", "青花瓷", "良渚文化", "丝绸之路",
@@ -31,7 +40,12 @@ const CURATED_CMA_QUERIES = [
   "ceramic", "japan", "flower", "scroll", "egypt"
 ]
 
-var data_source: String = "auto" # "auto" | "wiki" | "baidu" | "cma"
+var data_source: String = "auto" # "auto" | "wiki" | "baidu" | "cma" | "openmeme"
+var _openmeme_loaded: bool = false
+var _openmeme_items: Array = []
+var _openmeme_by_title: Dictionary = {}
+var _openmeme_by_alias: Dictionary = {}
+var _openmeme_lock := Mutex.new()
 
 var lang = TranslationServer.get_locale()
 var _variant_param = "&variant=zh-cn&converttitles=1" if lang.begins_with("zh") else ""
@@ -235,7 +249,178 @@ func _fetch_wikidata(entity, context):
 
   _dispatch_request(url, ctx, context)
 
+func _ensure_openmeme_loaded() -> void:
+  _openmeme_lock.lock()
+  if _openmeme_loaded:
+    _openmeme_lock.unlock()
+    return
+  _openmeme_loaded = true
+  if not FileAccess.file_exists(OPENMEME_DATA_PATH):
+    _openmeme_lock.unlock()
+    return
+  var f := FileAccess.open(OPENMEME_DATA_PATH, FileAccess.READ)
+  if not f:
+    _openmeme_lock.unlock()
+    return
+  var parsed = JSON.parse_string(f.get_as_text())
+  f.close()
+  if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("items") or typeof(parsed["items"]) != TYPE_ARRAY:
+    _openmeme_lock.unlock()
+    return
+  _openmeme_items = parsed["items"]
+  for it in _openmeme_items:
+    if typeof(it) != TYPE_DICTIONARY:
+      continue
+    var t: String = str(it.get("title", "")).strip_edges()
+    if t.is_empty():
+      continue
+    _openmeme_by_title[t] = it
+    _openmeme_by_alias[t.to_lower()] = t
+    var aliases = it.get("aliases", [])
+    if typeof(aliases) == TYPE_ARRAY:
+      for al in aliases:
+        var als: String = str(al).strip_edges().to_lower()
+        if not als.is_empty() and not _openmeme_by_alias.has(als):
+          _openmeme_by_alias[als] = t
+  _openmeme_lock.unlock()
+
+func get_openmeme_random_title() -> String:
+  _ensure_openmeme_loaded()
+  if _openmeme_items.size() == 0:
+    return ""
+  var pick = _openmeme_items[randi() % _openmeme_items.size()]
+  return str(pick.get("title", ""))
+
+func _find_openmeme_title(query: String) -> String:
+  _ensure_openmeme_loaded()
+  var q: String = query.strip_edges()
+  if q.is_empty():
+    return ""
+  if _openmeme_by_title.has(q):
+    return q
+  var ql: String = q.to_lower()
+  if _openmeme_by_alias.has(ql):
+    return str(_openmeme_by_alias[ql])
+  for it in _openmeme_items:
+    var t: String = str(it.get("title", ""))
+    if t.to_lower().find(ql) >= 0:
+      return t
+    var te: String = str(it.get("title_en", ""))
+    if te.to_lower().find(ql) >= 0:
+      return t
+    var aliases = it.get("aliases", [])
+    if typeof(aliases) == TYPE_ARRAY:
+      for al in aliases:
+        if str(al).to_lower().find(ql) >= 0:
+          return t
+  for it in _openmeme_items:
+    var s: String = str(it.get("summary_zh", "")) + " " + " ".join(it.get("tags", []))
+    if s.to_lower().find(ql) >= 0:
+      return str(it.get("title", ""))
+  return ""
+
+func _resolve_openmeme_exhibit(title: String, caller_ctx) -> bool:
+  _ensure_openmeme_loaded()
+  if not _openmeme_by_title.has(title):
+    return false
+  var it: Dictionary = _openmeme_by_title[title]
+  var cat_key: String = str(it.get("category", ""))
+  var cat_zh: String = OPENMEME_CAT_ZH.get(cat_key, cat_key)
+  var yr: String = str(it.get("origin_year", ""))
+  var plat: String = str(it.get("origin_platform", ""))
+  var region_zh: String = "中文互联网" if str(it.get("region", "")) == "CN" else "海外互联网"
+  var lvl: int = int(it.get("abstract_level", 3))
+  var stars: String = "★".repeat(clampi(lvl, 1, 5))
+
+  var parts: Array[String] = []
+  var meta_bits: Array[String] = []
+  if not yr.is_empty():
+    meta_bits.append(yr + " 年")
+  if not plat.is_empty():
+    meta_bits.append(plat)
+  if not cat_zh.is_empty():
+    meta_bits.append(cat_zh)
+  meta_bits.append(region_zh)
+  parts.append("【" + " · ".join(meta_bits) + "】  抽象指数：" + stars)
+
+  var title_en: String = str(it.get("title_en", "")).strip_edges()
+  if not title_en.is_empty():
+    parts.append(title_en)
+
+  var aliases = it.get("aliases", [])
+  if typeof(aliases) == TYPE_ARRAY and aliases.size() > 0:
+    parts.append("又名：" + " / ".join(aliases))
+
+  var summary: String = str(it.get("summary_zh", "")).strip_edges()
+  if not summary.is_empty():
+    parts.append("\n" + summary)
+
+  var story: String = str(it.get("origin_story", "")).strip_edges()
+  if not story.is_empty():
+    parts.append("\n【起源与演变】\n" + story)
+
+  var quotes = it.get("quotes", [])
+  if typeof(quotes) == TYPE_ARRAY and quotes.size() > 0:
+    var q_lines: Array[String] = []
+    for q in quotes:
+      q_lines.append("· " + str(q))
+    parts.append("\n【经典名句】\n" + "\n".join(q_lines))
+
+  var tags = it.get("tags", [])
+  if typeof(tags) == TYPE_ARRAY and tags.size() > 0:
+    parts.append("\n【馆藏标签】" + " · ".join(tags))
+
+  var src_label: String = str(it.get("source_name", "OpenMeme 热梗博物馆"))
+  parts.append("\n（数据来源：" + src_label + " · MIT 开源档案）")
+
+  var extract_text: String = "\n".join(parts)
+  _set_page_field(title, "extract", extract_text)
+  _set_page_field(title, "wikitext", "")
+
+  # Related meme links for seamless endless archway exploration
+  var same_cat: Array = []
+  var others: Array = []
+  for other in _openmeme_items:
+    var ot: String = str(other.get("title", "")).strip_edges()
+    if ot.is_empty() or ot == title:
+      continue
+    if str(other.get("category", "")) == cat_key:
+      same_cat.append(ot)
+    else:
+      others.append(ot)
+  same_cat.shuffle()
+  others.shuffle()
+  var related: Array = []
+  for t in same_cat:
+    if related.size() >= 8:
+      break
+    related.append(t)
+  for t in others:
+    if related.size() >= 12:
+      break
+    related.append(t)
+  _set_page_field(title, "links", related)
+
+  var img_rel: String = str(it.get("image", "")).strip_edges()
+  if not img_rel.is_empty():
+    var img_url: String = img_rel
+    if not img_url.begins_with("http"):
+      img_url = OPENMEME_IMAGE_BASE + img_rel.trim_prefix("./")
+    var fake_file: String = "File:OpenMeme_" + str(it.get("id", title.hash())) + ".jpg"
+    _set_page_field(fake_file, "src", img_url)
+    _set_page_field(fake_file, "license_short_name", "MIT (OpenMeme)")
+    _set_page_field(fake_file, "artist", "OpenMeme 热梗博物馆")
+    _set_page_field(title, "images", [fake_file])
+    call_deferred("emit_signal", "images_complete", [fake_file], caller_ctx)
+
+  call_deferred("emit_signal", "wikitext_complete", [title], caller_ctx)
+  return true
+
 func _fetch_search(title, context):
+  if data_source == "openmeme":
+    var found: String = _find_openmeme_title(title)
+    call_deferred("emit_signal", "search_complete", found if not found.is_empty() else null, context)
+    return
   if data_source == "baidu":
     var baidu_url = BAIDU_BAIKE_ENDPOINT + title.uri_encode()
     _dispatch_request(baidu_url, {"baidu_mode": "search", "query": title}, context)
@@ -249,6 +434,10 @@ func _fetch_search(title, context):
   _dispatch_request(url, ctx, context)
 
 func _fetch_random(context):
+  if data_source == "openmeme":
+    var pick: String = get_openmeme_random_title()
+    call_deferred("emit_signal", "random_complete", pick if not pick.is_empty() else null, context)
+    return
   if data_source == "baidu":
     var pick: String = CURATED_ZH_TOPICS[randi() % CURATED_ZH_TOPICS.size()]
     call_deferred("emit_signal", "random_complete", pick, context)
@@ -272,6 +461,18 @@ func _fetch_wikitext(titles, context):
     push_error("Too many page requests at once")
     return
 
+  # Always resolve exact OpenMeme exhibit titles offline immediately (works even in auto mode)
+  _ensure_openmeme_loaded()
+  if _openmeme_by_title.has(new_titles[0]):
+    _resolve_openmeme_exhibit(new_titles[0], context)
+    return
+
+  if data_source == "openmeme":
+    var found: String = _find_openmeme_title(new_titles[0])
+    if not found.is_empty() and _resolve_openmeme_exhibit(found, context):
+      return
+    call_deferred("emit_signal", "wikitext_failed", new_titles, "Missing")
+    return
   if data_source == "baidu":
     var t: String = new_titles[0]
     _dispatch_request(BAIDU_BAIKE_ENDPOINT + t.uri_encode(), {"baidu_mode": "exhibit", "titles": titles, "new_titles": new_titles, "query": t}, context)
